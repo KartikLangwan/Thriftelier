@@ -4,3 +4,4 @@ __pycache__/
 thriftelier/tiers.md
 *-workspace/
 node_modules/
+*.skill
