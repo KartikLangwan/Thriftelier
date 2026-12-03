@@ -149,9 +149,22 @@ def rule_emoji_ui(path, text, ext, ctx, out):
                     f"Emoji inside <{m.group(1).lower()}>; use an icon or plain text")
 
 
+def style_regions(text, ext):
+    """(start, end) spans that hold CSS: the whole file for stylesheets, else <style> blocks,
+    style attributes and JS style objects."""
+    if ext in STYLE_EXTS:
+        return [(0, len(text))]
+    spans = [(m.start(1), m.end(1)) for m in re.finditer(r"<style[^>]*>(.*?)</style>", text, flags=re.S | re.I)]
+    spans += [(m.start(1), m.end(1)) for m in re.finditer(r"style\s*=\s*(\"[^\"]*\"|'[^']*'|\{\{.*?\}\})", text, flags=re.S)]
+    if ext in {".js", ".jsx", ".ts", ".tsx"}:
+        spans += [(m.start(), m.end()) for m in re.finditer(r"(css|styled\.\w+|keyframes)`[^`]*`", text, flags=re.S)]
+    return spans
+
+
 def rule_transition_all(path, text, ext, ctx, out):
-    for m in re.finditer(r"transition(-property)?\s*:\s*all\b", text):
-        out.add("transition-all", "med", path, line_of(text, m.start()), "transition: all; list the properties")
+    for a, b in style_regions(text, ext):
+        for m in re.finditer(r"transition(-property)?\s*:\s*all\b", text[a:b]):
+            out.add("transition-all", "med", path, line_of(text, a + m.start()), "transition: all; list the properties")
     for val, idx in class_strings(text):
         if re.search(r"(^|\s)transition-all(\s|$)", val):
             out.add("transition-all", "med", path, line_of(text, idx), "Tailwind transition-all; use transition-colors/opacity/transform")
@@ -191,7 +204,11 @@ def rule_focus_missing(path, text, ext, ctx, out):
                 hover_bases.setdefault(part.split(":hover")[0].strip(), idx)
             if ":focus" in part:
                 focus_bases.add(re.split(r":focus(-visible|-within)?", part)[0].strip())
+    global_focus = any(b in ("", "*", "a", "button", "input", "select", "textarea", "summary", "[tabindex]")
+                       for b in focus_bases)
     for base, idx in hover_bases.items():
+        if global_focus:
+            break
         if base and base not in focus_bases and not re.search(r"(card|row|item|image|img|thumb)\b", base, re.I):
             out.add("focus-missing", "high", path, line_of(text, idx),
                     f"'{base[:40]}' has :hover but no :focus-visible style")

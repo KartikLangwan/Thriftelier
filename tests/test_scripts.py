@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(os.path.dirname(HERE), "thriftelier")
+SKILL = os.path.join(os.path.dirname(HERE), "skills", "thriftelier")
 SCRIPTS = os.path.join(SKILL, "scripts")
 FIX = os.path.join(HERE, "fixtures")
 sys.path.insert(0, SCRIPTS)
@@ -54,6 +54,21 @@ class SlopCheck(unittest.TestCase):
                 f.write(":root{--color-bg:#ffffff;}")
             self.assertNotIn("raw-color", rules_in(p))
 
+    def test_global_focus_rule_covers_hover_styles(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "a.css")
+            with open(p, "w") as f:
+                f.write("a:focus-visible, button:focus-visible{outline:2px solid var(--f)}\n.btn:hover{color:var(--x)}")
+            self.assertNotIn("focus-missing", rules_in(p))
+
+    def test_css_words_in_page_text_are_not_flagged(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "a.html")
+            with open(p, "w") as f:
+                f.write("<ul><li>transition: all</li></ul><div style=\"transition: all 1s\"></div>")
+            hits = [f for f in slop_check.scan([p]) if f["rule"] == "transition-all"]
+            self.assertEqual(1, len(hits))
+
     def test_comments_ignored(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "a.css")
@@ -78,6 +93,13 @@ class Contrast(unittest.TestCase):
         fails = {(r["fg"], r["bg"]) for r in res if not r["pass"]}
         self.assertIn(("--color-text", "--color-bg"), fails)
         self.assertIn(("--color-accent-contrast", "--color-accent"), fails)
+
+    def test_on_x_pairs_with_x_backgrounds_only(self):
+        sc = contrast.parse_scopes(":root{--color-bg:#F2EADF;--color-ink-bg:#1C1915;--color-on-ink:#F2EADF;--color-on-ink-muted:#B9AE9F}")
+        pairs = {(r["fg"], r["bg"]) for r in contrast.check(sc)}
+        self.assertIn(("--color-on-ink", "--color-ink-bg"), pairs)
+        self.assertNotIn(("--color-on-ink", "--color-bg"), pairs)
+        self.assertTrue(all(r["pass"] for r in contrast.check(sc)))
 
     def test_ratio_known_value(self):
         self.assertAlmostEqual(21.0, contrast.ratio((0, 0, 0), (1, 1, 1)), places=2)
@@ -194,6 +216,27 @@ class Doctor(unittest.TestCase):
             self.assertIn("NOTICE", bad.stdout)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class Packaging(unittest.TestCase):
+    def test_plugin_agents_match_skill_templates(self):
+        root = os.path.dirname(HERE)
+        for name in ("thriftelier-builder.md", "thriftelier-fixer.md", "thriftelier-auditor.md"):
+            plugin = open(os.path.join(root, "agents", name)).read()
+            tmpl = open(os.path.join(SKILL, "agents", "claude", name)).read()
+            tmpl = tmpl.replace("{{BUILDER_MODEL}}", "haiku").replace("{{FIXER_MODEL}}", "haiku")
+            self.assertEqual(tmpl, plugin, name)
+
+    def test_versions_agree(self):
+        root = os.path.dirname(HERE)
+        versions = {
+            json.load(open(os.path.join(root, "package.json")))["version"],
+            json.load(open(os.path.join(root, ".claude-plugin", "plugin.json")))["version"],
+            json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))["plugins"][0]["version"],
+        }
+        import re as _re
+        versions.add(_re.search(r"version: ([\d.]+)", open(os.path.join(SKILL, "SKILL.md")).read()).group(1))
+        self.assertEqual(1, len(versions), versions)
 
 
 class Inventory(unittest.TestCase):

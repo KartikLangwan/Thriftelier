@@ -39,7 +39,7 @@ Skip if `T/BRIEF.md` exists and the user did not ask for a new direction. Otherw
 ## Phase 3 — Build (builders, parallel)
 
 1. Ownership: `python S/guard.py own <task> <files...>` for each task (parts files included). In Claude Code with the hook installed, edits outside the owned files are blocked as they happen.
-2. Spawn **all builder tasks in one message**, up to `parallel_max`, with `model` set to `builder` from tiers.md (never left to default: an unset model inherits the lead's price). Use the `thriftelier-builder` agent type if installed, else general-purpose. The prompt is `R/worker-builder.md` filled in, nothing else.
+2. Spawn **all builder tasks in one message**, up to `parallel_max`, with `model` set to `builder` from tiers.md (never left to default: an unset model inherits the lead's price). Agent type as in SKILL.md §2. The prompt is `R/worker-builder.md` filled in, nothing else.
 3. Read each 3-line receipt. Code in a receipt is ignored: the file on disk is the truth. Log each: `ledger.py add --phase build --tier builder --task <id> --status <done|blocked>` (and `--tier fixer` / `--tier mid` in phase 5).
 4. `python S/guard.py check`. Restore any stray file with `guard.py restore <file>` and note it for the review.
 5. `BLOCKED`: add the missing spec and re-spawn once, or take the task into phase 6 yourself.

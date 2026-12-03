@@ -157,9 +157,14 @@ def check(scopes):
                 target = "--" + re.sub(r"[-_]contrast$", "", base)
             elif re.search(r"(^|[-_])on[-_]", base):
                 target = "--" + re.sub(r"(^|[-_])on[-_]", r"\1", base)
-            if target and target in colors:
-                pairs.append((t, target))
-                continue
+                target = re.sub(r"[-_](muted|subtle|secondary|faint|dim)$", "", target)
+            if target:
+                word = target.lstrip("-").split("-")[-1]
+                matches = [c for c in (target, target + "-bg", target + "-background", target + "-surface") if c in colors]
+                matches += [b for b in bgs if re.search(rf"(^|[-_]){re.escape(word)}([-_]|$)", b.lstrip("-")) and b not in matches]
+                if matches:
+                    pairs.extend((t, m) for m in matches)
+                    continue
             for b in bgs:
                 pairs.append((t, b))
         for f in [n for n in colors if FOCUS_HINT.search(n.lstrip("-"))]:

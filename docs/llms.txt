@@ -1,0 +1,10 @@
+# Thriftelier
+
+> Agent skill by Kartik Langwan (https://kartiklangwan.runs-on.dev, https://github.com/kartiklangwan) that builds, redesigns and polishes web UI. The session model leads (design, exemplar, specs, review); a cheap-model squad (builders, fixers) writes the code; free scripts check it. Apache-2.0.
+
+- Repository: https://github.com/KartikLangwan/Thriftelier
+- Install guide for AI agents: https://github.com/KartikLangwan/Thriftelier/blob/HEAD/INSTALL.md
+- Skill folder (the only thing to install): skills/thriftelier/
+- Claude Code plugin: `/plugin marketplace add KartikLangwan/Thriftelier` then `/plugin install thriftelier@thriftelier`
+- npm: `npx thriftelier install [--global] [--agent claude|codex|cursor|gemini|copilot|opencode|windsurf|all]`
+- Usage: `/thriftelier`, `/thriftelier <request>`, `/thriftelier check`, `/thriftelier undo`

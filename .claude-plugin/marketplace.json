@@ -1,0 +1,20 @@
+{
+  "name": "thriftelier",
+  "description": "Thriftelier by Kartik Langwan: premium web UI at thrift-store prices.",
+  "owner": {
+    "name": "Kartik Langwan",
+    "url": "https://kartiklangwan.runs-on.dev"
+  },
+  "plugins": [
+    {
+      "name": "thriftelier",
+      "source": "./",
+      "description": "Builds, redesigns and polishes web UI with a lead + cheap-model squad and free design checks.",
+      "version": "0.1.0",
+      "author": { "name": "Kartik Langwan", "url": "https://kartiklangwan.runs-on.dev" },
+      "homepage": "https://kartiklangwan.github.io/Thriftelier/",
+      "license": "Apache-2.0",
+      "category": "design"
+    }
+  ]
+}

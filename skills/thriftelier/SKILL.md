@@ -5,7 +5,8 @@ license: Apache-2.0
 metadata:
   author: Kartik Langwan
   homepage: https://kartiklangwan.runs-on.dev
-  repository: https://github.com/kartiklangwan/thriftelier
+  repository: https://github.com/KartikLangwan/Thriftelier
+  developer: Kartik Langwan (kartiklangwan.runs-on.dev)
   version: 0.1.0
 ---
 
@@ -67,7 +68,7 @@ SCRIPTS (free)                    lint, contrast, screenshots, overflow, a11y, o
 Why it works: cheap models are good typists and poor designers. So the lead removes every design decision before they start (exemplar + exact specs), and reads everything they write afterwards. Reading and correcting a draft costs the lead far less than writing it. **Treat every builder or fixer output as a draft until the lead has reviewed it** (`modes/polish.md`, review mode). The models per tier are chosen by the user at setup and stored in `tiers.md`.
 
 **How to spawn** (Claude Code; other agents use their equivalent):
-- Use the Agent/Task tool. If `.claude/agents/thriftelier-builder.md` (and `-fixer`, `-auditor`) are installed, use them as the subagent type; otherwise use the general-purpose type.
+- Use the Agent/Task tool. Subagent type: `thriftelier:thriftelier-builder` (and `-fixer`, `-auditor`) when installed as a plugin, `thriftelier-builder` when setup copied them to `.claude/agents/`, otherwise general-purpose.
 - **Always set `model` explicitly** to the tier's model from `tiers.md` (`builder`, `fixer`, `mid`). A subagent that inherits the lead's model costs as much as the lead and the saving is gone. If the model cannot be set, do the work solo instead.
 - Put all independent spawns in one message so they run in parallel. Foreground them (wait for the receipts); the next phase needs them.
 - The prompt is the filled template from `references/worker-*.md` and nothing else: paths, not file contents.

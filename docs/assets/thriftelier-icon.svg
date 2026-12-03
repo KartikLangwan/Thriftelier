@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Thriftelier">
+  <title>Thriftelier</title>
+  <defs>
+    <mask id="needle-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect x="251" y="168" width="10" height="40" rx="5" fill="#000"/>
+      <path d="M291.3 428.3 A170 170 0 0 1 220.7 428.3" fill="none" stroke="#000" stroke-width="30"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#1C1915"/>
+  <circle cx="256" cy="262" r="148" fill="none" stroke="#F2EADF" stroke-opacity=".22" stroke-width="4"/>
+  <circle cx="256" cy="262" r="170" fill="none" stroke="#F2EADF" stroke-width="14"/>
+  <g stroke="#E8643C" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M136 188 H376" stroke-dasharray="24 15"/>
+    <path d="M376 188 C 402 188, 408 218, 388 238"/>
+    <path d="M240 188 H272" stroke-linecap="butt"/>
+  </g>
+  <circle cx="132" cy="188" r="9" fill="#E8643C"/>
+  <path d="M241 136 A15 15 0 0 1 271 136 L256 478 Z" fill="#E8643C" mask="url(#needle-cut)"/>
+</svg>
