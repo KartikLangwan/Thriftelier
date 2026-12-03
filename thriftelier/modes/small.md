@@ -1,6 +1,6 @@
 # small (one component, a tweak, or a finishing pass)
 
-For jobs of 1–2 files and under ~150 lines: a new component, "tidy the hero", "make the cards feel premium", "fix the spacing in the footer". The lead does it alone, because a subagent's fixed overhead would cost more than it saves.
+For a tweak to one file, under ~80 lines: a single component, "tidy the hero", "make the cards feel premium", "fix the spacing in the footer". The lead does it alone, because a subagent's fixed overhead would cost more than it saves.
 
 1. `python SKILL_DIR/scripts/guard.py snapshot`.
 2. If `.thriftelier/BRIEF.md` exists, follow it. If not, read the tokens file and one or two neighbouring components so the work matches; do not write a full brief for a small job.

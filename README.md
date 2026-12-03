@@ -14,23 +14,32 @@ One agent skill that builds and redesigns web UI to a senior-designer standard, 
 
 ---
 
-## Why
+## Why: a squad, not one expensive model
 
-Asking your strongest model to write every line of a landing page is expensive. Asking a cheap model to design one gives you the same purple-gradient page everyone else has. Thriftelier splits the job:
+Asking your strongest model to write every line of a landing page is expensive. Asking a cheap model to design one gives you the same purple-gradient page everyone else has. Thriftelier runs a **squad**:
 
-- **The lead** (your session's strongest model) decides the design, splits the work and does the final polish.
-- **Workers** (a fast, cheap model) write the bulk of the code, one owned set of files each.
-- **Scripts** do every check that needs no judgement: a machine-made-UI linter, WCAG contrast, screenshots at three widths, overflow and accessibility scans. Free.
+```
+LEAD (your strongest model)       decides the design, splits the work, assembles, final polish
+  ├─ BUILDERS ×N (cheap model)    build sections in parallel, each owns its own files
+  ├─ AUDITOR  ×1 (cheap model)    reads screenshots + script findings, writes the issue list
+  ├─ FIXERS   ×N (cheap model)    apply the mechanical fixes
+  └─ MID      ×1 (middle model)   one escalation for anything the cheap tier missed
+SCRIPTS (free)                    lint, contrast, screenshots, overflow, a11y, file ownership, undo
+```
 
-Everything passes through files in `.thriftelier/`, never long messages, so every context stays small.
+The expensive model only thinks and finishes; the cheap ones type; scripts check for free. Everything passes through files in `.thriftelier/`, never long messages, so every context stays small. Workers are always spawned with the cheap model set explicitly, so they never quietly bill at the lead's price.
+
+In Claude Code the squad is the lead session plus Haiku builders, auditor and fixers, with Sonnet as the escalation. In agents that cannot spawn subagents or choose their model, the same steps run solo: same quality, just without the saving.
 
 ## Use it
 
-You only need to remember one command:
+Just type:
 
 ```
-/thriftelier <say what you want>
+/thriftelier
 ```
+
+On its own it does the main job: picks your main page and makes it properly designed, with the squad. Or say what you want:
 
 ```
 /thriftelier build a pricing page with three plans and a FAQ
@@ -65,7 +74,7 @@ git clone https://github.com/kartiklangwan/thriftelier
 cp -r thriftelier/thriftelier ~/.claude/skills/
 ```
 
-The first run sets itself up: detects your agent, stack and framework, creates `.thriftelier/` (gitignored), and checks its own health. In Claude Code it offers to install cheap worker subagents and a hook that stops workers from editing files they do not own.
+The first run sets itself up: detects your agent, stack and framework, creates `.thriftelier/` (gitignored), and checks its own health. In Claude Code it installs the squad's worker subagents into `.claude/agents/` and asks once before adding a hook that stops workers from editing files they do not own.
 
 **Optional:** `npm i -D playwright` (screenshots) and `npm i -D axe-core` (full accessibility scan). Without them the audit runs script-only.
 

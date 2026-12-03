@@ -15,39 +15,65 @@ The strong model you are running as is the **lead**: it decides, plans and finis
 
 `SKILL_DIR` below means the folder that contains this file. Resolve it once and use absolute paths from then on.
 
-## 1. One command, three words
-
-The user only needs to remember this:
+## 1. One command
 
 ```
-/thriftelier <say what you want>     builds, redesigns, polishes – picks the right way itself
-/thriftelier check                   finds problems, changes nothing ("fix" afterwards fixes them)
-/thriftelier undo                    puts back everything the last run changed
+/thriftelier                          the main job: make this project's UI properly designed
+/thriftelier <say what you want>      build, redesign, polish – picks the right way itself
+/thriftelier check                    finds problems, changes nothing ("fix" afterwards fixes them)
+/thriftelier undo                     puts back everything the last run changed
 ```
 
-Plain text works the same ("thriftelier, make the pricing page nicer"), and so does a normal UI request with no keyword at all. Never ask the user to pick a mode or learn flags: work it out.
+Plain text works the same ("thriftelier, make the pricing page nicer"), and so does a normal UI request with no keyword. Never ask the user to pick a mode or learn flags: work it out.
 
-**First run in a project** (no `.thriftelier/` folder): do `modes/setup.md` silently first, then continue.
+**First run in a project** (no `.thriftelier/` folder): do `modes/setup.md` first, then continue.
 
-**Pick the mode from the request**, then read only that file in `SKILL_DIR/modes/`:
+**Bare `/thriftelier` (nothing after it)** means "do your main job here":
+1. An unfinished run in the ledger → continue it (`build.md`).
+2. The project has UI → `redesign.md` on the main page/route from `inventory.py` (the home page, else the first route), with the squad. Say in one line which page you picked; the user can name another.
+3. No UI yet → ask one question: "What should I build?" Nothing else.
+
+**Otherwise pick the mode from the request**, then read only that file in `SKILL_DIR/modes/`:
 
 | The request is… | Mode |
 |---|---|
 | "check", "audit", "review", "what's wrong with…" | `check.md` |
 | "undo", "revert", "put it back" | `undo.md` |
 | "continue", "go on", or an unfinished run exists and the user repeats the ask | `build.md` (it resumes) |
-| new UI touching 3+ files: a page, screen, flow, dashboard | `build.md` |
-| improve UI that already exists, whole page or several sections | `redesign.md` |
-| one component, a tweak, a finishing pass on 1–2 files | `small.md` |
+| new UI: a page, screen, flow, dashboard | `build.md` |
+| improve UI that already exists, a page or several sections | `redesign.md` |
+| one component or a tweak to a single file | `small.md` |
 | only the look: "set the style", "pick colours and fonts" | `brief.md` |
 
-When two fit, pick the one that changes less. If the user mentions a budget, worker count, "no screenshots", "do it yourself" (solo) or a URL, honour it; there are no flags to learn.
+If the user mentions a budget, worker count, "no screenshots", "do it yourself" (solo) or a URL, honour it; there are no flags to learn.
 
-**Status, cost, health.** Never separate commands: every report ends with the worker-call count, and setup checks health. If the user asks "what did that cost", run `python SKILL_DIR/scripts/ledger.py summary`.
+**Status, cost, health.** Never separate commands: every report ends with the squad's call count, and setup checks health. If the user asks "what did that cost", run `python SKILL_DIR/scripts/ledger.py summary`.
 
-## 2. Rules that hold in every command
+## 2. The squad (this is the core of Thriftelier)
 
-**Tiers, not model names.** Read `SKILL_DIR/tiers.md` for which model plays lead, worker, auditor and mid. If it is missing, run `modes/setup.md`. **Always set the model explicitly when you spawn** a worker, auditor or fixer (the `worker`/`auditor` model from tiers.md). A subagent that inherits the lead's model costs as much as the lead, and the whole saving is gone. If you cannot set the model, do the work solo instead of spawning. If spawning a subagent fails once, switch to solo for the rest of the run and say so in the report: quality stays, only the saving is lost.
+Thriftelier is a team, not one model. The default for `build`, `redesign` and `check` is the squad; solo is the fallback.
+
+```
+LEAD (you, strongest model)      brief → split into tasks → integration → final polish
+  │  spawns, in ONE message, up to parallel_max:
+  ├─ BUILDER  ×N  (cheap model)   one task each, owns its files, replies with a 3-line receipt
+  ├─ AUDITOR  ×1  (cheap model)   screenshots + script findings → AUDIT.json
+  ├─ FIXER    ×N  (cheap model)   one owned file each, applies mechanical fixes
+  └─ MID      ×1  (middle model)  one escalation for fixes the cheap tier could not land
+SCRIPTS (free)                    lint, contrast, screenshots, overflow, a11y, ownership, undo
+```
+
+**How to spawn** (Claude Code; other agents use their equivalent):
+- Use the Agent/Task tool. If `.claude/agents/thriftelier-builder.md` (and `-auditor`, `-fixer`) are installed, use them as the subagent type; otherwise use the general-purpose type.
+- **Always set `model` explicitly** to the tier's model from `tiers.md` (worker/auditor: `haiku`, mid: `sonnet`). A subagent that inherits the lead's model costs as much as the lead and the saving is gone. If the model cannot be set, do the work solo instead.
+- Put all independent spawns in one message so they run in parallel. Foreground them (wait for the receipts); the next phase needs them.
+- The prompt is the filled template from `references/worker-*.md` and nothing else: paths, not file contents.
+
+**When the squad is skipped:** a single-file tweak (`small.md`); `subagents: no` in tiers.md; the user says "do it yourself"; or the first spawn fails (then solo for the rest of the run, said in the report). Quality stays the same in solo; only the saving is lost.
+
+## 3. Rules that hold in every command
+
+**Tiers, not model names.** `SKILL_DIR/tiers.md` maps lead, worker, auditor and mid to models. If it is missing, run `modes/setup.md`.
 
 **State lives on disk.** Everything a run produces goes in `.thriftelier/` at the project root: `BRIEF.md`, `TASKS.md`, `AUDIT.json`, `ledger.jsonl`, `snapshot/`, `shots/`. Pass paths between tiers, never pasted file contents. This is what keeps every context small and what makes `resume` possible.
 
@@ -63,7 +89,7 @@ When two fit, pick the one that changes less. If the user mentions a budget, wor
 
 **Log every phase.** `python SKILL_DIR/scripts/ledger.py add --phase <p> --tier <t> --status <s> [--task <id>] [--files ...]` after each phase and each worker call.
 
-## 3. Where the design standard lives
+## 4. Where the design standard lives
 
 All taste is in `references/`. Load only what the current mode file names:
 
@@ -76,7 +102,7 @@ All taste is in `references/`. Load only what the current mode file names:
 
 Workers never read `design-principles.md`; the brief is its condensed form for this project.
 
-## 4. Report
+## 5. Report
 
 End every run that changed code with exactly this, five lines:
 
@@ -84,6 +110,6 @@ End every run that changed code with exactly this, five lines:
 Built: <what, one line>
 Files: <count> changed (<paths or "see git diff --stat">)
 Open: <open issues, or "none">
-Workers: <used>/<budget> calls, <solo|squad>, escalations <n>, caps <"none hit" or which>
+Squad: <n> builders, <n> fixers, auditor <yes|no>, <used>/<budget> calls, <squad|solo + why>, escalations <n>, caps <"none hit" or which>
 Undo: /thriftelier undo
 ```

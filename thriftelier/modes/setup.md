@@ -6,6 +6,7 @@ Runs by itself the first time Thriftelier is used in a project (no `.thriftelier
 2. **Stack.** `python SKILL_DIR/scripts/inventory.py` → framework, styling stack, token files, component folders, routes. Keep the output for the brief.
 3. **State folder.** Create `.thriftelier/` and add `.thriftelier/` to `.gitignore` (create it if missing; never remove lines).
 4. **Health.** `python SKILL_DIR/scripts/doctor.py`. Mention only failures that block this run, each with the one-line fix it prints.
-5. **Claude Code, optional, ask once.** Offer to install the worker subagents and the file-ownership hook (`SKILL_DIR/agents/claude/`): copy the `.md` files to `.claude/agents/` and merge `settings.hooks.json` into `.claude/settings.json`. Ask first: it changes the user's agent config. If they decline, everything still works.
+5. **Claude Code: install the squad.** Copy `SKILL_DIR/agents/claude/thriftelier-*.md` into the project's `.claude/agents/` (create the folder; never overwrite a different file of the same name). They are only used by Thriftelier and pin builders, auditor and fixers to the cheap model. Tell the user in one line. Then ask once whether to also add the file-ownership hook (merge `settings.hooks.json` into `.claude/settings.json`, with `{{SKILL_DIR}}` replaced by the real path): it changes their agent settings, so it needs a yes. Without the hook, ownership is still checked by script after each batch.
+6. **Squad check.** If tiers.md says `subagents: yes`, the squad is on. Say so in the same line: "Squad ready: lead + cheap builders/auditor/fixers."
 
 `ledger.py add --phase setup --tier lead --status ok`.

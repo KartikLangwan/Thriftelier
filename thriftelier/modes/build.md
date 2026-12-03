@@ -13,7 +13,7 @@ If `python S/ledger.py last` shows an unfinished run and the user said "continue
 1. If `T/` does not exist, run `modes/setup.md` first.
 2. Run `python S/ledger.py new --budget <n>` (default 8) and `python S/guard.py snapshot`. This records the current state of every tracked and untracked file so a bad edit can be undone without touching the user's other work.
 3. Estimate the output: files touched and rough lines.
-   - **Small** (1–2 files and under ~150 lines total) → switch to `modes/small.md`.
+   - **Tiny** (a tweak to one file, under ~80 lines) → switch to `modes/small.md`.
    - **Too big** (more than 6 tasks' worth, or several unrelated screens) → tell the user and propose two runs. Stop.
    - Otherwise → **squad**.
    The reason: a subagent costs a fixed overhead (its own system prompt, tools, reading the brief). Below a certain size that overhead is larger than what it saves.
@@ -29,6 +29,7 @@ Skip if `T/BRIEF.md` exists and the user did not ask for a new direction. Otherw
 2. Write `T/TASKS.md` from `R/tasks-template.md`:
    - **T0 – shared pieces** (button, card, section wrapper, form field…) only if two or more later tasks need them. Built first, by one worker, so nobody invents a second button.
    - **T1…Tn – one section, screen or feature each**, at most 6 tasks in total. Each owns its files outright; no two tasks own the same file.
+   - **Few big files (static page, one component file per page):** split by section with the *parts pattern*: each section task owns its own stylesheet (`css/sections/<name>.css` or the stack's equivalent) and writes its markup to `.thriftelier/parts/<task>.html` (or a new component file for JSX/Vue/Svelte). T-int then assembles the parts into the page file and links the stylesheets. No two tasks ever own the same file.
    - **T-int – integration**, always last: the page/route file that assembles the sections, global styles, font loading, metadata. Owned by the lead unless it is trivially small.
    - Each task: owned files, what it may reuse (paths from inventory or T0), 3–5 checkable acceptance lines, size cap ~150 lines.
 3. If the user asked to see the plan first, show TASKS.md as a short table (id, owns, size) and wait for a go.
