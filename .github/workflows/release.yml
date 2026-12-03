@@ -1,6 +1,7 @@
 name: Release
 # Publish a release from GitHub (Releases → Draft a new release → tag vX.Y.Z) or push a vX.Y.Z tag.
-# This workflow tests, builds thriftelier.skill, attaches it, and publishes to npm when NPM_TOKEN is set.
+# This workflow tests, builds thriftelier.skill, attaches it, and publishes to npm.
+# npm auth: Trusted Publishing (set up on npmjs.com, no secret needed) or an NPM_TOKEN secret.
 on:
   push:
     tags: ["v*"]
@@ -8,6 +9,10 @@ on:
     types: [published]
 permissions:
   contents: write
+  id-token: write   # npm Trusted Publishing + provenance
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -38,7 +43,11 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" dist/thriftelier.skill --title "Thriftelier $GITHUB_REF_NAME" --notes-file notes.md
           fi
-      - name: Publish to npm (only if NPM_TOKEN secret exists)
+      - name: Publish to npm
         env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
         run: |
-          if [ -n "$NODE_AUTH_TOKEN" ]; then npm publish --access public; else echo "NPM_TOKEN not set: skipping npm publish"; fi
+          VER=$(node -p "require('./package.json').version")
+          if npm view "thriftelier@$VER" version >/dev/null 2>&1; then echo "thriftelier@$VER already on npm"; exit 0; fi
+          npm install -g npm@latest   # Trusted Publishing needs npm 11.5+
+          npm publish --access public --provenance \
+            || echo "::warning::npm publish skipped: set up Trusted Publishing on npmjs.com or add an NPM_TOKEN secret"
