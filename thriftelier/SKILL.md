@@ -11,7 +11,7 @@ metadata:
 
 # Thriftelier
 
-The strong model you are running as is the **lead**: it decides, plans and finishes. Cheaper models (the **worker tier**) write most of the code. Scripts do every check that needs no judgement. The result should look hand-made by a senior designer-engineer while costing far less than the lead doing everything.
+The strong model you are running as is the **lead**: it decides, plans and finishes. Cheaper models (the **squad**: builders and fixers) write most of the code, and the lead reviews and corrects every line of it. Scripts do every check that needs no judgement. The result should look hand-made by a senior designer-engineer while costing far less than the lead doing everything.
 
 `SKILL_DIR` below means the folder that contains this file. Resolve it once and use absolute paths from then on.
 
@@ -39,6 +39,7 @@ Plain text works the same ("thriftelier, make the pricing page nicer"), and so d
 |---|---|
 | "check", "audit", "review", "what's wrong with…" | `check.md` |
 | "undo", "revert", "put it back" | `undo.md` |
+| "change models", "use sonnet for builders" | `setup.md` step 1 only |
 | "continue", "go on", or an unfinished run exists and the user repeats the ask | `build.md` (it resumes) |
 | new UI: a page, screen, flow, dashboard | `build.md` |
 | improve UI that already exists, a page or several sections | `redesign.md` |
@@ -54,26 +55,28 @@ If the user mentions a budget, worker count, "no screenshots", "do it yourself" 
 Thriftelier is a team, not one model. The default for `build`, `redesign` and `check` is the squad; solo is the fallback.
 
 ```
-LEAD (you, strongest model)      brief → split into tasks → integration → final polish
-  │  spawns, in ONE message, up to parallel_max:
-  ├─ BUILDER  ×N  (cheap model)   one task each, owns its files, replies with a 3-line receipt
-  ├─ AUDITOR  ×1  (cheap model)   screenshots + script findings → AUDIT.json
-  ├─ FIXER    ×N  (cheap model)   one owned file each, applies mechanical fixes
-  └─ MID      ×1  (middle model)  one escalation for fixes the cheap tier could not land
+LEAD (this session's model)     brief → exemplar (writes the first section itself) → full task specs
+  │                                → assembles → REVIEWS EVERY DRAFT and fixes it → final polish
+  ├─ BUILDER ×N  (builder model)  types one fully-specified task each, copies the exemplar, self-checks
+  ├─ FIXER   ×N  (fixer model)    applies script findings, one file group each
+  ├─ AUDITOR ×1  (fixer model)    only for `check`: merges findings into a report
+  └─ MID     ×1  (mid model)      one retry for fixes the cheap tier could not land
 SCRIPTS (free)                    lint, contrast, screenshots, overflow, a11y, ownership, undo
 ```
 
+Why it works: cheap models are good typists and poor designers. So the lead removes every design decision before they start (exemplar + exact specs), and reads everything they write afterwards. Reading and correcting a draft costs the lead far less than writing it. **Treat every builder or fixer output as a draft until the lead has reviewed it** (`modes/polish.md`, review mode). The models per tier are chosen by the user at setup and stored in `tiers.md`.
+
 **How to spawn** (Claude Code; other agents use their equivalent):
-- Use the Agent/Task tool. If `.claude/agents/thriftelier-builder.md` (and `-auditor`, `-fixer`) are installed, use them as the subagent type; otherwise use the general-purpose type.
-- **Always set `model` explicitly** to the tier's model from `tiers.md` (worker/auditor: `haiku`, mid: `sonnet`). A subagent that inherits the lead's model costs as much as the lead and the saving is gone. If the model cannot be set, do the work solo instead.
+- Use the Agent/Task tool. If `.claude/agents/thriftelier-builder.md` (and `-fixer`, `-auditor`) are installed, use them as the subagent type; otherwise use the general-purpose type.
+- **Always set `model` explicitly** to the tier's model from `tiers.md` (`builder`, `fixer`, `mid`). A subagent that inherits the lead's model costs as much as the lead and the saving is gone. If the model cannot be set, do the work solo instead.
 - Put all independent spawns in one message so they run in parallel. Foreground them (wait for the receipts); the next phase needs them.
 - The prompt is the filled template from `references/worker-*.md` and nothing else: paths, not file contents.
 
-**When the squad is skipped:** a single-file tweak (`small.md`); `subagents: no` in tiers.md; the user says "do it yourself"; or the first spawn fails (then solo for the rest of the run, said in the report). Quality stays the same in solo; only the saving is lost.
+**When the squad is skipped:** a single-file tweak (`small.md`); `subagents: no` or `builder: lead` in tiers.md (same model would only add spawn overhead); the user says "do it yourself"; or the first spawn fails (then solo for the rest of the run, said in the report). Quality stays the same in solo; only the saving is lost.
 
 ## 3. Rules that hold in every command
 
-**Tiers, not model names.** `SKILL_DIR/tiers.md` maps lead, worker, auditor and mid to models. If it is missing, run `modes/setup.md`.
+**Tiers, not model names.** `tiers.md` (in `SKILL_DIR/`, or `.thriftelier/` if the skill folder is read-only) maps builder, fixer and mid to models; the lead is this session. If it is missing, run `modes/setup.md`.
 
 **State lives on disk.** Everything a run produces goes in `.thriftelier/` at the project root: `BRIEF.md`, `TASKS.md`, `AUDIT.json`, `ledger.jsonl`, `snapshot/`, `shots/`. Pass paths between tiers, never pasted file contents. This is what keeps every context small and what makes `resume` possible.
 

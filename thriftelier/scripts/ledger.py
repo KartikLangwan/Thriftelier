@@ -14,7 +14,7 @@ import sys
 
 PATH = os.path.join(".thriftelier", "ledger.jsonl")
 PHASES = ["setup", "gate", "brief", "split", "build", "audit", "fix", "polish", "report"]
-WORKER_TIERS = {"worker", "auditor", "mid"}
+WORKER_TIERS = {"builder", "fixer", "worker", "auditor", "mid"}
 
 
 def now():

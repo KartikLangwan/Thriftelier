@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 – unreleased
+- Setup asks which model each squad role uses; lead is always the session model; "change models" re-asks.
+- Quality: lead-written exemplar section, spec-complete tasks (layout sketch, type steps, spacing, exact copy), builders self-check with slop_check, mandatory lead review of every draft with a cheap-builder mistakes checklist.
+- Efficiency: no model auditor in build (script findings go straight to fixers); fixer spawns skipped for 3 or fewer findings.
 - Bare `/thriftelier` does the main job (redesign the main page with the squad, or continue an unfinished run).
 - Squad is the default for build, redesign and check; parts pattern lets one-file pages be split across builders; setup installs the worker subagents.
 - One command (`/thriftelier <ask>`) with automatic mode choice; helpers `check` and `undo`.

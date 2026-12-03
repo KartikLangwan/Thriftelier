@@ -41,8 +41,8 @@ def run():
             stray.append(os.path.relpath(os.path.join(base, "SKILL.md"), SKILL_DIR))
     add("no nested SKILL.md", not stray, "rename or remove: " + ", ".join(stray) if stray else "")
 
-    tiers = os.path.join(SKILL_DIR, "tiers.md")
-    add("tiers.md filled", os.path.exists(tiers), "run any Thriftelier request once; setup writes it", warn=True)
+    tiers_ok = os.path.exists(os.path.join(SKILL_DIR, "tiers.md")) or os.path.exists(os.path.join(".thriftelier", "tiers.md"))
+    add("tiers.md filled", tiers_ok, "run any Thriftelier request once; setup writes it", warn=True)
 
     add("python >= 3.9", sys.version_info >= (3, 9), "install Python 3.9+")
 

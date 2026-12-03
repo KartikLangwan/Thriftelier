@@ -1,37 +1,27 @@
-# tiers.md examples
+# tiers.md format
 
-`setup` copies the matching block into `tiers.md` (same folder). Tiers name roles; this file maps them to models for one agent. Check what the current session can really do before choosing a block: these capabilities change between versions.
+`setup` writes `tiers.md` (in the skill folder, or `.thriftelier/tiers.md` if that is read-only) after asking the user. Tiers are roles; this file maps them to models. The lead is always the session's own model.
 
-## Claude Code
+## With subagents (Claude Code, or any agent that can spawn subagents and set their model)
 ```
 agent: claude-code
 subagents: yes
-lead: session model (use the strongest available, e.g. opus or sonnet)
-worker: haiku
-auditor: haiku
-mid: sonnet
-parallel_max: 4
-spawn_hint: Agent/Task tool with model set per call; named agents thriftelier-builder / -auditor / -fixer if installed
-```
-
-## Codex CLI
-```
-agent: codex
-subagents: check at setup
-lead: strongest model in session
-worker: fast/mini model if selectable, else session model
-auditor: same as worker
-mid: session default
+lead: session model
+builder: haiku          # haiku | sonnet | lead
+fixer: haiku            # haiku | sonnet   (also runs the check-mode auditor)
+mid: sonnet             # sonnet | none
 parallel_max: 4
 ```
+In Claude Code, spawn with the Agent tool and set `model` to these values. Other agents: use their names for a fast/small, a middle and the strongest model.
 
-## Any agent without subagents or model choice (Cursor, Copilot, Gemini CLI and others, unless verified)
+## Without subagents or model choice
 ```
 agent: <name>
 subagents: no
 lead: session model
-worker: session model (solo)
-auditor: session model (solo)
+builder: lead
+fixer: lead
 mid: none
 parallel_max: 1
 ```
+Every run is solo: same phases and quality, no saving.

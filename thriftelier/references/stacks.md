@@ -8,7 +8,7 @@ Tokens in `styles/tokens.css` (or the existing global stylesheet) as custom prop
 :root{
   --color-bg:#FBF8F3; --color-surface:#FFFFFF; --color-text:#1C1915; --color-text-muted:#5E574E;
   --color-border:#E4DCCF; --color-accent:#C2492A; --color-accent-contrast:#FFFFFF; --color-focus:#C2492A;
-  --font-display:"Fraunces", Georgia, serif; --font-text:"Inter", system-ui, sans-serif;
+  --font-display:"<display face>", Georgia, serif; --font-text:"<text face>", system-ui, sans-serif;
   --text-1:.875rem; --text-2:1rem; --text-3:1.25rem; --text-4:1.563rem; --text-5:1.953rem; --text-6:2.441rem; --text-7:3.052rem;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
   --radius-1:6px; --radius-2:12px; --radius-full:999px;

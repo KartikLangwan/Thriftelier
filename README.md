@@ -19,17 +19,17 @@ One agent skill that builds and redesigns web UI to a senior-designer standard, 
 Asking your strongest model to write every line of a landing page is expensive. Asking a cheap model to design one gives you the same purple-gradient page everyone else has. Thriftelier runs a **squad**:
 
 ```
-LEAD (your strongest model)       decides the design, splits the work, assembles, final polish
+LEAD (your session's model)       design, exemplar, exact specs, assembly, reviews every draft, polish
   ├─ BUILDERS ×N (cheap model)    build sections in parallel, each owns its own files
-  ├─ AUDITOR  ×1 (cheap model)    reads screenshots + script findings, writes the issue list
-  ├─ FIXERS   ×N (cheap model)    apply the mechanical fixes
+  ├─ FIXERS   ×N (cheap model)    apply the script findings
+  ├─ AUDITOR  ×1 (cheap model)    only for `check`: turns findings into a report
   └─ MID      ×1 (middle model)   one escalation for anything the cheap tier missed
 SCRIPTS (free)                    lint, contrast, screenshots, overflow, a11y, file ownership, undo
 ```
 
-The expensive model only thinks and finishes; the cheap ones type; scripts check for free. Everything passes through files in `.thriftelier/`, never long messages, so every context stays small. Workers are always spawned with the cheap model set explicitly, so they never quietly bill at the lead's price.
+The expensive model only thinks, specifies and finishes; the cheap ones type; scripts check for free. Cheap models are good typists and poor designers, so the lead writes the first section itself as an exemplar, gives builders exact specs (layout, type steps, spacing, word-for-word copy), and then **reviews every line they wrote and fixes it**. Reading and correcting a draft costs far less than writing it. Everything passes through files in `.thriftelier/`, never long messages, so every context stays small. Workers are always spawned with the cheap model set explicitly, so they never quietly bill at the lead's price.
 
-In Claude Code the squad is the lead session plus Haiku builders, auditor and fixers, with Sonnet as the escalation. In agents that cannot spawn subagents or choose their model, the same steps run solo: same quality, just without the saving.
+The first time you use it, Thriftelier asks which model each squad role should use (default: Haiku builders and fixers, Sonnet escalation). The lead is always the model your session is running on. Say "change models" any time to pick again. In agents that cannot spawn subagents or choose their model, the same steps run solo: same quality, just without the saving.
 
 ## Use it
 
