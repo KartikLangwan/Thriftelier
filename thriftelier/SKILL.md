@@ -47,7 +47,7 @@ When two fit, pick the one that changes less. If the user mentions a budget, wor
 
 ## 2. Rules that hold in every command
 
-**Tiers, not model names.** Read `SKILL_DIR/tiers.md` for which model plays lead, worker, auditor and mid. If it is missing, run `modes/setup.md`. If spawning a subagent fails once, switch to solo for the rest of the run and say so in the report: quality stays, only the saving is lost.
+**Tiers, not model names.** Read `SKILL_DIR/tiers.md` for which model plays lead, worker, auditor and mid. If it is missing, run `modes/setup.md`. **Always set the model explicitly when you spawn** a worker, auditor or fixer (the `worker`/`auditor` model from tiers.md). A subagent that inherits the lead's model costs as much as the lead, and the whole saving is gone. If you cannot set the model, do the work solo instead of spawning. If spawning a subagent fails once, switch to solo for the rest of the run and say so in the report: quality stays, only the saving is lost.
 
 **State lives on disk.** Everything a run produces goes in `.thriftelier/` at the project root: `BRIEF.md`, `TASKS.md`, `AUDIT.json`, `ledger.jsonl`, `snapshot/`, `shots/`. Pass paths between tiers, never pasted file contents. This is what keeps every context small and what makes `resume` possible.
 

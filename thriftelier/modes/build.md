@@ -37,7 +37,7 @@ Skip if `T/BRIEF.md` exists and the user did not ask for a new direction. Otherw
 
 1. Write the ownership map: `python S/guard.py own T0 <files...>` for each task. With Claude Code, the `agents/claude/` hook then blocks edits outside the owned list at the moment they happen.
 2. Spawn T0 alone. When its receipt is `DONE`, spawn the remaining tasks **in one message**, up to `parallel_max` from tiers.md (default 4).
-3. Each worker prompt is `R/worker-builder.md` with its placeholders filled, nothing else. Keep the fixed part identical across workers and the task last, so the prompt prefix caches.
+3. Spawn with the `worker` model from tiers.md set explicitly (never the session's own model). Each worker prompt is `R/worker-builder.md` with its placeholders filled, nothing else. Keep the fixed part identical across workers and the task last, so the prompt prefix caches.
 4. Read each receipt (3 lines). If it contains code, ignore the code: the file on disk is the truth.
 5. After the batch: `python S/guard.py check` compares every changed file with the ownership map. For each stray file it reports, run `guard.py restore <file>` and re-queue that task once with a sharper note.
 6. `BLOCKED` receipts: decide — split the task, add the missing context, or do it yourself if it is under ~40 lines.

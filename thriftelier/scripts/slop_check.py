@@ -29,7 +29,7 @@ SEV_ORDER = {"high": 0, "med": 1, "low": 2}
 HEX = r"#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b"
 RGB = r"\brgba?\(\s*\d"
 HSL = r"\bhsla?\(\s*\d"
-RAW_COLOR = re.compile(rf"({HEX}|{RGB}|{HSL})")
+RAW_COLOR = re.compile(rf"({HEX}|\brgba?\([^)]*\)|\bhsla?\([^)]*\))")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F2FF⭐⭕✅❌]")
 
 
@@ -369,8 +369,29 @@ def scan(paths, tokens=(), brief=None):
                                 or bool(CONFIG_NAME.search(os.path.basename(path))))
         for rule in RULES:
             rule(path, text, ext, ctx, out)
-    out.items.sort(key=lambda f: (SEV_ORDER[f["severity"]], f["file"], f["line"]))
-    return out.items
+    items = group_repeats(out.items)
+    items.sort(key=lambda f: (SEV_ORDER[f["severity"]], f["file"], f["line"]))
+    return items
+
+
+def group_repeats(items, rules=("raw-color", "filler-copy"), keep=3):
+    """Collapse many hits of a noisy rule in one file into a single finding, to keep
+    the report short for the model that reads it."""
+    out, groups = [], {}
+    for i in items:
+        if i["rule"] in rules:
+            groups.setdefault((i["rule"], i["file"]), []).append(i)
+        else:
+            out.append(i)
+    for (rule, path), hits in groups.items():
+        if len(hits) <= keep:
+            out.extend(hits)
+            continue
+        lines = ", ".join(str(h["line"]) for h in hits[:12]) + (" ..." if len(hits) > 12 else "")
+        sample = "; ".join(h["message"] for h in hits[:3])
+        out.append({"rule": rule, "severity": hits[0]["severity"], "file": path, "line": hits[0]["line"],
+                    "message": f"{len(hits)} occurrences (lines {lines}). e.g. {sample}"})
+    return out
 
 
 def main(argv=None):
