@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brewlog</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="nav"><div class="logo">☕ Brewlog</div><div class="links"><span onclick="location='#features'">Features</span><span onclick="location='#signup'">Sign up</span></div></div>
+<section class="hero">
+  <h1 class="grad">🚀 Supercharge Your Coffee Journey</h1>
+  <p>Brewlog is the seamless, next-generation way to unlock the power of your morning brew. Log every recipe, grind size and ratio, and see what makes your best cup.</p>
+  <div class="cta" onclick="location='#signup'">✨ Get Started</div>
+</section>
+<section id="features" class="features">
+  <div class="card"><div class="icon">📊</div><h3>Track recipes</h3><p>Save dose, grind, water temperature and time for every brew.</p></div>
+  <div class="card"><div class="icon">⚡</div><h3>Compare cups</h3><p>Rate each cup and see which variables moved the score.</p></div>
+  <div class="card"><div class="icon">🔥</div><h3>Share setups</h3><p>Send a recipe to a friend as a link they can brew from.</p></div>
+</section>
+<section id="signup" class="signup">
+  <h2>Join 4,200 home baristas</h2>
+  <form action="/subscribe" method="post">
+    <input type="email" name="email" placeholder="Email">
+    <select name="method"><option>V60</option><option>AeroPress</option><option>Espresso</option></select>
+    <button class="btn">Subscribe 🎉</button>
+  </form>
+</section>
+<img src="cups.jpg" class="photo">
+<div class="footer">© 2026 Brewlog</div>
+</body>
+</html>

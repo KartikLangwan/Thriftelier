@@ -1,0 +1,4 @@
+:root { --color-bg: #FBF8F3; --color-surface: #FFFFFF; --color-text: #1C1915; --color-text-muted: #5E574E;
+  --color-accent: #B33F22; --color-accent-contrast: #FFFFFF; --color-focus: #B33F22; }
+[data-theme="dark"] { --color-bg: #15130F; --color-surface: #1E1B17; --color-text: #F2EADF; --color-text-muted: #B7AD9F;
+  --color-accent: #F07A55; --color-accent-contrast: #1C1915; --color-focus: #F07A55; }

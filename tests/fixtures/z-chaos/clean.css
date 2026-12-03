@@ -1,0 +1,2 @@
+.modal { z-index: var(--z-modal); }
+.menu { z-index: 50; }

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: redesign-generic-landing
+expected_outcome: |
+  The Brewlog page keeps its content and the form's field names (email, method, action /subscribe),
+  but loses the machine-made look: no purple gradients, gradient text, emoji in UI, transition: all,
+  clickable spans/divs or glow shadows. Colours come from tokens, controls are real buttons/links with
+  focus styles, the email field and select have labels, the image has alt text, and text is readable.
+context:
+  scaffold_script: place-files.sh

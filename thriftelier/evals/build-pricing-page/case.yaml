@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: build-pricing-page
+expected_outcome: |
+  A pricing.html page (plus CSS) with three plans, a working monthly/yearly toggle and an FAQ, styled
+  from a tokens file with no raw colours outside it, accessible (focus styles, real buttons, labelled
+  toggle), responsive, and passing the bundled slop_check with no high findings.
+context:
+  scaffold_script: place-files.sh

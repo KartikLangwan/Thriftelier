@@ -1,0 +1,2 @@
+.card { color: var(--color-text); background: var(--color-surface); }
+#main { padding: var(--space-4); }

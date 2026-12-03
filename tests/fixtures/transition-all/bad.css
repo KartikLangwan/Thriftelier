@@ -1,0 +1,2 @@
+.btn { transition: all 200ms ease; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); }
