@@ -100,7 +100,8 @@ Tiers are roles; `tiers.md` maps them per agent at setup after checking real cap
 
 - **M0** Manual cost experiment: one landing page, lead alone vs. lead + hand-spawned cheap workers. If cost is not clearly lower, rethink the squad before building more.
 - **M1** ✅ Repo, original references, router, modes, scripts, tests, logo fixes (v0.1.0 skeleton).
-- **M2** Skill evals and description tuning.
+- **M1.5** ✅ Distribution: Claude Code plugin + marketplace, `npx thriftelier`, `npx skills add`, INSTALL.md for agents, website (`docs/`), CI and release workflows.
+- **M2** Skill evals (run on Haiku) and description tuning.
 - **M3** Real runs per stack (CSS, Tailwind, CSS modules) and forced failures (stray edit, no Playwright, failed spawn, crash + continue).
 - **M4** Benchmark, tune templates on losses, README numbers, tag v0.1.0.
 
