@@ -10,7 +10,7 @@
       "name": "thriftelier",
       "source": "./",
       "description": "Builds, redesigns and polishes web UI with a lead + cheap-model squad and free design checks.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": { "name": "Kartik Langwan", "url": "https://kartiklangwan.runs-on.dev" },
       "homepage": "https://kartiklangwan.github.io/Thriftelier/",
       "license": "Apache-2.0",

@@ -39,18 +39,20 @@ function banner() {
 
 function help() {
   banner();
-  console.log(`  ${bold("Usage")}
-    npx thriftelier                      install into this project (agents auto-detected, else Claude Code)
-    npx thriftelier install --global     install for your user, all projects
-    npx thriftelier install --agent codex   claude | codex | cursor | gemini | copilot | opencode | windsurf | universal | all
-    npx thriftelier update               reinstall the latest version, keeping your model choices
-    npx thriftelier uninstall [--global] [--agent x]
-    npx thriftelier doctor               check the installed skill
-    npx thriftelier prompt               print the "ask your agent to install it" prompt
+  const N = "npx github:KartikLangwan/Thriftelier";
+  console.log(`  ${bold("Usage")}  ${dim("(after the npm release, \"npx thriftelier\" works the same)")}
+    ${N}                          install here (agents auto-detected)
+    ${N} install --global         install for all your projects
+    ${N} install --agent codex    claude | codex | cursor | gemini | copilot | opencode | windsurf | universal | all
+    ${N} update                   latest version, keeps your model choices
+    ${N} uninstall [--global]
+    ${N} doctor                   check the installed skill
+    ${N} prompt                   the "ask your agent to install it" prompt
 
   ${bold("Then, in your agent")}
-    /thriftelier                         make this project's UI properly designed
-    /thriftelier <what you want>         build, redesign or polish anything
+    /thriftelier                  make this project's UI properly designed
+    /thriftelier <what you want>  build or redesign anything
+    /thriftelier polish | lean | check | undo | update
 `);
 }
 

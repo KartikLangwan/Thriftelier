@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 – 2026-12-04
+
+- New `/thriftelier polish`: a design pass that makes existing UI look premium and consistent.
+- New `/thriftelier lean`: a code pass that removes dead code, duplicates and bloat with no visual change.
+- New `/thriftelier update`, plus an update notice: once a day a run checks GitHub and your agent tells you in one line when a new version is out. Never updates without asking. Opt out with `THRIFTELIER_NO_UPDATE_CHECK=1`.
+- Install with npx straight from GitHub, no npm needed: `npx github:KartikLangwan/Thriftelier`.
+- Release workflow supports npm Trusted Publishing and skips versions already on npm.
+
 ## 0.1.0 – 2026-12-03
 
 First public release by Kartik Langwan.

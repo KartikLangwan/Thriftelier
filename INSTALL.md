@@ -32,8 +32,8 @@ If the user prefers a plain skill, or plugins are unavailable, use method 2 or 3
 ### 2. npm (any agent; needs Node 18+)
 
 ```bash
-npx thriftelier install --agent <agent>            # this project
-npx thriftelier install --agent <agent> --global   # all projects
+npx github:KartikLangwan/Thriftelier install --agent <agent>            # this project
+npx github:KartikLangwan/Thriftelier install --agent <agent> --global   # all projects
 ```
 
 `<agent>` is one of `claude`, `codex`, `cursor`, `gemini`, `copilot`, `opencode`, `windsurf`, `universal`, or `all`. Without `--agent` it detects agents from folders in the project and falls back to `claude`.

@@ -262,3 +262,18 @@ class Inventory(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UpdateCheck(unittest.TestCase):
+    def test_version_parse_and_compare(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("uc", os.path.join(SCRIPTS, "update_check.py"))
+        uc = importlib.util.module_from_spec(spec); spec.loader.exec_module(uc)
+        self.assertEqual(uc.version_of("metadata:\n  version: 1.2.3\n"), "1.2.3")
+        self.assertTrue(uc.parse("0.10.0") > uc.parse("0.9.9"))
+        self.assertTrue(uc.local_version())
+
+    def test_opt_out_is_silent(self):
+        env = dict(os.environ, THRIFTELIER_NO_UPDATE_CHECK="1")
+        r = subprocess.run([sys.executable, str(os.path.join(SCRIPTS, "update_check.py"))], capture_output=True, text=True, env=env)
+        self.assertEqual((r.returncode, r.stdout), (0, ""))

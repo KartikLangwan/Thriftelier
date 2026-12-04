@@ -7,7 +7,7 @@ metadata:
   homepage: https://kartiklangwan.runs-on.dev
   repository: https://github.com/KartikLangwan/Thriftelier
   developer: Kartik Langwan (kartiklangwan.runs-on.dev)
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Thriftelier
@@ -21,11 +21,16 @@ The strong model you are running as is the **lead**: it decides, plans and finis
 ```
 /thriftelier                          the main job: make this project's UI properly designed
 /thriftelier <say what you want>      build, redesign, polish – picks the right way itself
+/thriftelier polish                   design pass: makes what exists look premium and consistent
+/thriftelier lean                     code pass: less code, same look and behaviour
 /thriftelier check                    finds problems, changes nothing ("fix" afterwards fixes them)
 /thriftelier undo                     puts back everything the last run changed
+/thriftelier update                   gets the latest version
 ```
 
 Plain text works the same ("thriftelier, make the pricing page nicer"), and so does a normal UI request with no keyword. Never ask the user to pick a mode or learn flags: work it out.
+
+**Update notice (every run, costs nothing).** Before anything else run `python SKILL_DIR/scripts/update_check.py`. It prints nothing unless a newer version is on GitHub (checked at most once a day). If it prints a line, pass it to the user as one line at the top of your reply and carry on with the job; never update without being asked.
 
 **First run in a project** (no `.thriftelier/` folder): do `modes/setup.md` first, then continue.
 
@@ -40,6 +45,9 @@ Plain text works the same ("thriftelier, make the pricing page nicer"), and so d
 |---|---|
 | "check", "audit", "review", "what's wrong with…" | `check.md` |
 | "undo", "revert", "put it back" | `undo.md` |
+| "update", "upgrade thriftelier", "new version" | `update.md` |
+| "polish", "refine", "make it feel premium", "make it look better" (existing UI, no new sections) | `polish.md` finish mode (`small.md` if one file) |
+| "lean", "slim", "clean up the code", "too much code", "remove bloat" | `lean.md` |
 | "change models", "use sonnet for builders" | `setup.md` step 1 only |
 | "continue", "go on", or an unfinished run exists and the user repeats the ask | `build.md` (it resumes) |
 | new UI: a page, screen, flow, dashboard | `build.md` |

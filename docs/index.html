@@ -170,7 +170,7 @@
 
         <div class="panel" role="tabpanel" id="panel-npx" aria-labelledby="tab-npx" hidden>
           <p>Installs into this project; add <code>--global</code> for all projects or <code>--agent codex</code> (claude, codex, cursor, gemini, copilot, opencode, windsurf, all).</p>
-          <div class="code"><pre><code>npx thriftelier install</code></pre><button class="copy" type="button">Copy</button></div>
+          <div class="code"><pre><code>npx github:KartikLangwan/Thriftelier install</code></pre><button class="copy" type="button">Copy</button></div>
           <p>Or with the community skills CLI:</p>
           <div class="code"><pre><code>npx skills add KartikLangwan/Thriftelier</code></pre><button class="copy" type="button">Copy</button></div>
         </div>
@@ -188,15 +188,18 @@ mkdir -p .claude/skills && cp -R Thriftelier/skills/thriftelier .claude/skills/<
         <div class="section-head">
           <div>
             <p class="eyebrow">Commands</p>
-            <h2 id="commands-title">One to remember. Two to help.</h2>
+            <h2 id="commands-title">One to remember. A few to help.</h2>
           </div>
           <p>No flags. Say a budget, "no screenshots" or "do it yourself" in plain words and it adapts.</p>
         </div>
         <div class="commands">
           <div class="cmd"><code>/thriftelier</code><p>Picks your main page and makes it properly designed, with the squad. Continues an unfinished run if there is one.</p></div>
           <div class="cmd"><code>/thriftelier &lt;ask&gt;</code><p>"build a pricing page", "make the dashboard less generic", "tidy the hero". It chooses build, redesign or polish.</p></div>
+          <div class="cmd"><code>/thriftelier polish</code><p>Design pass on what already exists: spacing, type, colour and details until it feels premium and consistent.</p></div>
+          <div class="cmd"><code>/thriftelier lean</code><p>Code pass: removes dead code, duplicates and bloat. Same look, same behaviour, less to maintain.</p></div>
           <div class="cmd"><code>/thriftelier check</code><p>Finds problems and changes nothing. Say "fix" afterwards and the squad fixes them.</p></div>
           <div class="cmd"><code>/thriftelier undo</code><p>Puts back exactly what the last run changed. Your uncommitted work stays untouched.</p></div>
+          <div class="cmd"><code>/thriftelier update</code><p>Gets the latest version. Your agent also tells you in one line when an update is out.</p></div>
         </div>
       </div>
     </section>

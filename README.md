@@ -42,7 +42,7 @@ Install the Thriftelier skill for me from https://github.com/KartikLangwan/Thrif
 **npx** (any agent):
 
 ```bash
-npx thriftelier install
+npx github:KartikLangwan/Thriftelier install
 ```
 
 Add `--global` for all projects, or `--agent codex` (`claude`, `codex`, `cursor`, `gemini`, `copilot`, `opencode`, `windsurf`, `universal`, `all`). The community skills CLI works too:
@@ -73,12 +73,17 @@ On its own, it picks your main page and makes it properly designed, with the squ
 /thriftelier tidy up the hero section
 ```
 
-Two helpers, nothing else to remember:
+A few helpers, all optional (plain words work too):
 
 ```text
+/thriftelier polish    design pass: make what exists look premium and consistent
+/thriftelier lean      code pass: less code, same look and behaviour
 /thriftelier check     find problems, change nothing (say "fix" afterwards)
 /thriftelier undo      put back everything the last run changed
+/thriftelier update    get the latest version
 ```
+
+**Auto update notice:** at the start of a run Thriftelier checks GitHub (at most once a day, silently if offline). When a new version is out, your agent tells you in one line with the update command. It never updates without asking. Turn it off with `THRIFTELIER_NO_UPDATE_CHECK=1`.
 
 No flags. Say a budget, "no screenshots", "do it yourself" or a URL in plain words. Plain text works where slash commands do not ("thriftelier, redesign the settings screen"). As a Claude Code plugin the command is `/thriftelier:thriftelier`.
 
@@ -104,9 +109,9 @@ Everything passes through files in `.thriftelier/`, never long messages, so ever
 ```text
 skills/thriftelier/       ← the skill (the only thing that gets installed)
 ├── SKILL.md              router: one command, picks the mode itself
-├── modes/                setup · brief · build · redesign · small · check · polish · undo
+├── modes/                setup · brief · build · redesign · small · polish · lean · check · undo · update
 ├── references/           design standard, UX checklist, polish checklist, worker templates
-├── scripts/              slop_check · contrast · shoot · guard · ledger · inventory · doctor
+├── scripts/              slop_check · contrast · shoot · guard · ledger · inventory · doctor · update_check
 └── agents/claude/        squad subagents + ownership hook for skill installs
 .claude-plugin/ agents/ hooks/   Claude Code plugin + marketplace
 cli/ package.json         npx installer

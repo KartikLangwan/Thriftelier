@@ -6,5 +6,5 @@
 - Install guide for AI agents: https://github.com/KartikLangwan/Thriftelier/blob/HEAD/INSTALL.md
 - Skill folder (the only thing to install): skills/thriftelier/
 - Claude Code plugin: `/plugin marketplace add KartikLangwan/Thriftelier` then `/plugin install thriftelier@thriftelier`
-- npm: `npx thriftelier install [--global] [--agent claude|codex|cursor|gemini|copilot|opencode|windsurf|all]`
-- Usage: `/thriftelier`, `/thriftelier <request>`, `/thriftelier check`, `/thriftelier undo`
+- npm: `npx github:KartikLangwan/Thriftelier install [--global] [--agent claude|codex|cursor|gemini|copilot|opencode|windsurf|all]`
+- Usage: `/thriftelier`, `/thriftelier <request>`, `/thriftelier polish`, `/thriftelier lean`, `/thriftelier check`, `/thriftelier undo`, `/thriftelier update`
