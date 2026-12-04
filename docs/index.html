@@ -147,19 +147,18 @@
             <p class="eyebrow">Install</p>
             <h2 id="install-title">Thirty seconds, any agent.</h2>
           </div>
-          <p>Easiest is to let your agent do it. Prefer a command? Pick your way below.</p>
+          <p>Easiest is to let your agent do it. Using Claude Code? The plugin is one step.</p>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Install methods">
           <button class="tab" role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="true">Ask your agent</button>
           <button class="tab" role="tab" id="tab-plugin" aria-controls="panel-plugin" aria-selected="false" tabindex="-1">Claude Code plugin</button>
-          <button class="tab" role="tab" id="tab-npx" aria-controls="panel-npx" aria-selected="false" tabindex="-1">npx</button>
           <button class="tab" role="tab" id="tab-git" aria-controls="panel-git" aria-selected="false" tabindex="-1">git</button>
         </div>
 
         <div class="panel" role="tabpanel" id="panel-agent" aria-labelledby="tab-agent">
           <p>Paste this into Claude Code, Codex, Cursor or any coding agent. It reads the install guide and picks the right method for itself.</p>
-          <div class="code"><pre><code>Install the Thriftelier skill for me from https://github.com/KartikLangwan/Thriftelier. Read its INSTALL.md and follow it: pick the right install method for the agent you are, install it, check it with its doctor script, then tell me in two lines what you did and how to start (/thriftelier).</code></pre><button class="copy" type="button">Copy</button></div>
+          <div class="code"><pre><code>Install the Thriftelier skill for me. Read https://raw.githubusercontent.com/KartikLangwan/Thriftelier/main/INSTALL.md and follow it exactly, then tell me in two lines what you did and how to start.</code></pre><button class="copy" type="button">Copy</button></div>
         </div>
 
         <div class="panel" role="tabpanel" id="panel-plugin" aria-labelledby="tab-plugin" hidden>
@@ -168,17 +167,11 @@
 /plugin install thriftelier@thriftelier</code></pre><button class="copy" type="button">Copy</button></div>
         </div>
 
-        <div class="panel" role="tabpanel" id="panel-npx" aria-labelledby="tab-npx" hidden>
-          <p>Installs into this project; add <code>--global</code> for all projects or <code>--agent codex</code> (claude, codex, cursor, gemini, copilot, opencode, windsurf, all).</p>
-          <div class="code"><pre><code>npx github:KartikLangwan/Thriftelier install</code></pre><button class="copy" type="button">Copy</button></div>
-          <p>Or with the community skills CLI:</p>
-          <div class="code"><pre><code>npx skills add KartikLangwan/Thriftelier</code></pre><button class="copy" type="button">Copy</button></div>
-        </div>
-
         <div class="panel" role="tabpanel" id="panel-git" aria-labelledby="tab-git" hidden>
-          <p>No Node needed. Copy the skill folder into your agent's skills folder (<a href="https://github.com/KartikLangwan/Thriftelier/blob/HEAD/INSTALL.md">paths for every agent</a>).</p>
+          <p>Run in your project folder. Other agents use their own skills folder instead of <code>.claude/skills</code> (<a href="https://github.com/KartikLangwan/Thriftelier/blob/main/INSTALL.md">folders and Windows steps</a>).</p>
           <div class="code"><pre><code>git clone --depth 1 https://github.com/KartikLangwan/Thriftelier
-mkdir -p .claude/skills && cp -R Thriftelier/skills/thriftelier .claude/skills/</code></pre><button class="copy" type="button">Copy</button></div>
+mkdir -p .claude/skills &amp;&amp; cp -R Thriftelier/skills/thriftelier .claude/skills/
+rm -rf Thriftelier</code></pre><button class="copy" type="button">Copy</button></div>
         </div>
       </div>
     </section>

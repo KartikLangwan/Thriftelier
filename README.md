@@ -23,13 +23,13 @@ An agent skill that builds and redesigns web UI to a senior-designer standard,<b
 
 ## Install
 
-**Easiest: ask your agent.** Paste this into Claude Code, Codex, Cursor or any coding agent:
+**1. Ask your agent (easiest, any agent).** Paste this into Claude Code, Codex, Cursor or any coding agent. It reads the install guide and does everything itself:
 
 ```text
-Install the Thriftelier skill for me from https://github.com/KartikLangwan/Thriftelier. Read its INSTALL.md and follow it: pick the right install method for the agent you are, install it, check it with its doctor script, then tell me in two lines what you did and how to start (/thriftelier).
+Install the Thriftelier skill for me. Read https://raw.githubusercontent.com/KartikLangwan/Thriftelier/main/INSTALL.md and follow it exactly, then tell me in two lines what you did and how to start.
 ```
 
-**Claude Code plugin** (includes the squad's subagents and the safety hook):
+**2. Claude Code plugin** (includes the squad subagents and the safety hook). Run in Claude Code:
 
 ```text
 /plugin marketplace add KartikLangwan/Thriftelier
@@ -39,25 +39,13 @@ Install the Thriftelier skill for me from https://github.com/KartikLangwan/Thrif
 /plugin install thriftelier@thriftelier
 ```
 
-**npx** (any agent):
+**3. git** (any agent). From your project folder:
 
 ```bash
-npx github:KartikLangwan/Thriftelier install
+git clone --depth 1 https://github.com/KartikLangwan/Thriftelier && mkdir -p .claude/skills && cp -R Thriftelier/skills/thriftelier .claude/skills/ && rm -rf Thriftelier
 ```
 
-Add `--global` for all projects, or `--agent codex` (`claude`, `codex`, `cursor`, `gemini`, `copilot`, `opencode`, `windsurf`, `universal`, `all`). The community skills CLI works too:
-
-```bash
-npx skills add KartikLangwan/Thriftelier
-```
-
-**git** (no Node):
-
-```bash
-git clone --depth 1 https://github.com/KartikLangwan/Thriftelier && mkdir -p .claude/skills && cp -R Thriftelier/skills/thriftelier .claude/skills/
-```
-
-Other agents' folders are listed in [INSTALL.md](INSTALL.md). Needs Python 3.9+ for the free checks; `npm i -D playwright axe-core` adds screenshots and a full accessibility scan.
+Not Claude Code? Use your agent's skills folder instead of `.claude/skills` (Codex, Cursor, Gemini, Copilot, OpenCode: `.agents/skills`; Windsurf: `.windsurf/skills`). All folders, global installs and Windows steps are in [INSTALL.md](INSTALL.md). Python 3.9+ runs the free checks; `npm i -D playwright axe-core` adds screenshots and a full accessibility scan.
 
 ## Use
 
@@ -114,7 +102,6 @@ skills/thriftelier/       ← the skill (the only thing that gets installed)
 ├── scripts/              slop_check · contrast · shoot · guard · ledger · inventory · doctor · update_check
 └── agents/claude/        squad subagents + ownership hook for skill installs
 .claude-plugin/ agents/ hooks/   Claude Code plugin + marketplace
-cli/ package.json         npx installer
 docs/                     website (GitHub Pages)
 ```
 

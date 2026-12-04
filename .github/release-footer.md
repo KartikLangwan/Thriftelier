@@ -1,10 +1,23 @@
 
 ## Install
 
-**Ask your agent:** "Install the Thriftelier skill for me from https://github.com/KartikLangwan/Thriftelier. Read its INSTALL.md and follow it."
+**Ask your agent** (any agent), paste:
 
-**Claude Code plugin:** `/plugin marketplace add KartikLangwan/Thriftelier` then `/plugin install thriftelier@thriftelier`
+```text
+Install the Thriftelier skill for me. Read https://raw.githubusercontent.com/KartikLangwan/Thriftelier/main/INSTALL.md and follow it exactly, then tell me in two lines what you did and how to start.
+```
 
-**npm:** `npx thriftelier install` · **Claude.ai:** download `thriftelier.skill` below and add it under Skills.
+**Claude Code plugin:**
+
+```text
+/plugin marketplace add KartikLangwan/Thriftelier
+/plugin install thriftelier@thriftelier
+```
+
+**Claude.ai:** download `thriftelier.skill` below and add it under Settings → Skills.
+
+**Already installed?** Say `/thriftelier update`.
+
+---
 
 Made by [Kartik Langwan](https://kartiklangwan.runs-on.dev) · [@kartiklangwan](https://github.com/kartiklangwan) · Apache-2.0

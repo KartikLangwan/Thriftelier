@@ -44,8 +44,7 @@ def how_to_update():
         return "in Claude Code run: /plugin marketplace update thriftelier"
     if (SKILL_DIR.parent.parent / ".git").exists() and (SKILL_DIR.parent.parent / ".claude-plugin").exists():
         return f"git -C {SKILL_DIR.parent.parent} pull"
-    scope = " --global" if p.startswith(str(Path.home()).replace("\\", "/") + "/.") else ""
-    return f"npx github:KartikLangwan/Thriftelier update{scope}  (or say: /thriftelier update)"
+    return "say: /thriftelier update (it re-runs Method B of INSTALL.md and keeps your model choices)"
 
 
 def remote_version(timeout=3):
