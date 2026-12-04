@@ -15,10 +15,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Skill health
         run: python skills/thriftelier/scripts/doctor.py
-      - name: Website passes its own checks
-        run: |
-          python skills/thriftelier/scripts/slop_check.py docs/index.html docs/styles.css --tokens docs/styles.css
-          python skills/thriftelier/scripts/contrast.py docs/styles.css
       - name: Installer smoke test
         run: |
           mkdir -p /tmp/p && cd /tmp/p && node "$GITHUB_WORKSPACE/cli/thriftelier.mjs" install

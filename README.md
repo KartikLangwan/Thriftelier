@@ -15,8 +15,7 @@ An agent skill that builds and redesigns web UI to a senior-designer standard,<b
 
 <p align="center">
   Created by <a href="https://kartiklangwan.runs-on.dev"><b>Kartik Langwan</b></a> ·
-  <a href="https://github.com/kartiklangwan">@kartiklangwan</a> ·
-  <a href="https://kartiklangwan.github.io/Thriftelier/">Website</a>
+  <a href="https://github.com/kartiklangwan">@kartiklangwan</a>
 </p>
 
 ---
@@ -102,7 +101,6 @@ skills/thriftelier/       ← the skill (the only thing that gets installed)
 ├── scripts/              slop_check · contrast · shoot · guard · ledger · inventory · doctor · update_check
 └── agents/claude/        squad subagents + ownership hook for skill installs
 .claude-plugin/ agents/ hooks/   Claude Code plugin + marketplace
-docs/                     website (GitHub Pages)
 ```
 
 - **`slop_check.py`** flags 17 machine-made UI patterns and a11y slips (gradient text, purple AI gradients, emoji in buttons, `transition: all`, missing focus styles, clickable divs, images without alt, tiny text, unguarded animation, raw colours, placeholder and filler copy, anything your brief bans) across HTML, CSS, JSX/TSX, Vue, Svelte, Astro and Tailwind. Exits 1 on high findings, so CI can use it.
@@ -128,7 +126,7 @@ python -m unittest discover -s tests -v
 claude plugin validate .
 ```
 
-See [PLAN.md](PLAN.md) for the design and roadmap, [CHANGELOG.md](CHANGELOG.md) for releases, and [docs/README.md](docs/README.md) for the website and custom domain.
+See [PLAN.md](PLAN.md) for the design and roadmap and [CHANGELOG.md](CHANGELOG.md) for releases.
 
 ## Author
 

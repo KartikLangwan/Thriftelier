@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Premium web UI at thrift-store prices. An agent skill: your session model designs and reviews, a cheap-model squad writes the code, free scripts check it.",
   "keywords": ["agent-skill", "claude-code", "codex", "cursor", "ui", "design", "frontend", "subagents", "accessibility"],
-  "homepage": "https://kartiklangwan.github.io/Thriftelier/",
+  "homepage": "https://github.com/KartikLangwan/Thriftelier",
   "repository": { "type": "git", "url": "git+https://github.com/KartikLangwan/Thriftelier.git" },
   "bugs": { "url": "https://github.com/KartikLangwan/Thriftelier/issues" },
   "author": { "name": "Kartik Langwan", "url": "https://kartiklangwan.runs-on.dev" },

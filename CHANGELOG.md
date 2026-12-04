@@ -7,6 +7,7 @@
 - New `/thriftelier update`, plus an update notice: once a day a run checks GitHub and your agent tells you in one line when a new version is out. Never updates without asking. Opt out with `THRIFTELIER_NO_UPDATE_CHECK=1`.
 - Simpler install: ask your agent (it reads INSTALL.md from a URL and installs itself), the Claude Code plugin, or git. INSTALL.md now has exact copy-paste steps for macOS, Linux and Windows, and they also update an install while keeping your model choices.
 - Release notes are filled in automatically, even for a release drafted by hand.
+- The website moved out of the repository; it is hosted separately.
 
 ## 0.1.0 – 2026-12-03
 
