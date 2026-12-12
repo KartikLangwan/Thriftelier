@@ -7,7 +7,7 @@ metadata:
   homepage: https://kartiklangwan.runs-on.dev
   repository: https://github.com/KartikLangwan/Thriftelier
   developer: Kartik Langwan (kartiklangwan.runs-on.dev)
-  version: 0.2.0
+  version: 0.2.1
 ---
 
 # Thriftelier
@@ -30,7 +30,9 @@ The strong model you are running as is the **lead**: it decides, plans and finis
 
 Plain text works the same ("thriftelier, make the pricing page nicer"), and so does a normal UI request with no keyword. Never ask the user to pick a mode or learn flags: work it out.
 
-**Update notice (every run, costs nothing).** Before anything else run `python SKILL_DIR/scripts/update_check.py`. It prints nothing unless a newer version is on GitHub (checked at most once a day). If it prints a line, pass it to the user as one line at the top of your reply and carry on with the job; never update without being asked.
+**Python.** `python` in every command here means Python 3. Where only `python3` exists (macOS, many Linux systems), use `python3`.
+
+**Update notice (every run, costs nothing).** Before anything else run `python SKILL_DIR/scripts/update_check.py`. It prints nothing unless a newer version is on GitHub. Network use, in full: at most once a day it makes one HTTPS GET to `raw.githubusercontent.com` for the `version:` line of this skill's SKILL.md and caches the answer in `~/.cache/thriftelier/update.json`. Nothing about the user or the project is sent. If `THRIFTELIER_NO_UPDATE_CHECK=1` is set, skip this step. If it prints a line, pass it to the user as one line at the top of your reply and carry on with the job; never update without being asked.
 
 **First run in a project** (no `.thriftelier/` folder): do `modes/setup.md` first, then continue.
 

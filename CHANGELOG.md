@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 – 2026-12-12
+
+- Commands now say `python` means Python 3 and to use `python3` where `python` is missing (macOS, many Linux systems), so the scripts no longer fail on those machines.
+- The update check's network use is now documented in SKILL.md itself: one daily GET for the version line, nothing sent about the user, opt out with `THRIFTELIER_NO_UPDATE_CHECK=1`.
+
 ## 0.2.0 – 2026-12-04
 
 - New `/thriftelier polish`: a design pass that makes existing UI look premium and consistent.
